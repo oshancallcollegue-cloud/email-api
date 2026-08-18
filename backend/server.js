@@ -588,8 +588,13 @@ app.post('/api/public/send', authenticateApiKey, async (req, res) => {
   }
 });
 
-// Start listening for connections
-app.listen(PORT, () => {
-  console.log(`Backend server successfully listening on port: ${PORT}`);
-  console.log(`API endpoints accessible under http://localhost:${PORT}/api`);
-});
+// Start listening for connections — only when run directly (local dev).
+// On Vercel we export the app instead (see api/index.js), so we don't call listen.
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Backend server successfully listening on port: ${PORT}`);
+    console.log(`API endpoints accessible under http://localhost:${PORT}/api`);
+  });
+}
+
+module.exports = app;
